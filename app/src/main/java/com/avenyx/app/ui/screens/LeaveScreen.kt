@@ -7,10 +7,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Approval
+import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.Event
-import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -133,28 +131,10 @@ fun LeaveScreen(
             )
         }
 
-        "approvals" -> {
+        "leave_administration" -> {
 
-            LeaveApprovalScreen(
+            LeaveAdministrationScreen(
                 vm = vm,
-                onBack = {
-                    currentScreen = "home"
-                }
-            )
-        }
-
-        "management" -> {
-
-            LeaveManagementScreen(
-                onBack = {
-                    currentScreen = "home"
-                }
-            )
-        }
-
-        "holidays" -> {
-
-            HolidayManagementScreen(
                 onBack = {
                     currentScreen = "home"
                 }
@@ -301,40 +281,23 @@ fun LeaveScreen(
                         currentScreen = "calendar"
                     }
 
-                    // APPROVALS
-                    if (vm.hasPermission("leave_approve")) {
+                    // LEAVE ADMINISTRATION
+                    if (
+                        vm.hasPermission("leave_approve") ||
+                        vm.hasPermission("leave_view_all")
+                    ) {
 
                         Spacer(modifier = Modifier.height(16.dp))
 
                         LeaveMenuCard(
-                            title = "Leave Approvals",
-                            icon = Icons.Default.Approval
+                            title = "Leave Administration",
+                            icon = Icons.Default.AdminPanelSettings
                         ) {
-                            currentScreen = "approvals"
+                            currentScreen = "leave_administration"
                         }
                     }
 
-                    // MANAGEMENT
-                    if (vm.hasPermission("leave_view_all")) {
-
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        LeaveMenuCard(
-                            title = "Leave Management",
-                            icon = Icons.Default.Groups
-                        ) {
-                            currentScreen = "management"
-                        }
-
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        LeaveMenuCard(
-                            title = "Holiday Management",
-                            icon = Icons.Default.Event
-                        ) {
-                            currentScreen = "holidays"
-                        }
-                    }
+                    Spacer(modifier = Modifier.height(30.dp))
                 }
             }
         }
