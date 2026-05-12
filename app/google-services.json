@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "889901010651",
+    "project_id": "avenyx-3a6f9",
+    "storage_bucket": "avenyx-3a6f9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:889901010651:android:b2ba2ebfb929407d9706fe",
+        "android_client_info": {
+          "package_name": "com.avenyx.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBtWNXOls32AyU1zoqf01aRfMS7lgQH9FA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,375 @@
+package com.avenyx.app.ui.screens
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Assessment
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.Inventory
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import com.avenyx.app.ui.theme.DarkBackground
+import com.avenyx.app.ui.theme.JosefinSans
+import com.avenyx.app.ui.theme.dashboardGradient
+
+@Composable
+fun ReportsScreen(
+    onBack: () -> Unit
+) {
+
+    var currentScreen by remember {
+        mutableStateOf("home")
+    }
+
+    when (currentScreen) {
+
+        "leave" -> {
+
+            LeaveReportsScreen(
+                onBack = {
+                    currentScreen = "home"
+                }
+            )
+        }
+
+        "inventory" -> {
+
+            InventoryReportsScreen(
+                onBack = {
+                    currentScreen = "home"
+                }
+            )
+        }
+
+        "tracking" -> {
+
+            TrackingReportsScreen(
+                onBack = {
+                    currentScreen = "home"
+                }
+            )
+        }
+
+        "staff" -> {
+
+            StaffReportsScreen(
+                onBack = {
+                    currentScreen = "home"
+                }
+            )
+        }
+
+        else -> {
+
+            val isDark =
+                MaterialTheme.colorScheme.background ==
+                        DarkBackground
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        MaterialTheme.colorScheme.background
+                    )
+                    .verticalScroll(
+                        rememberScrollState()
+                    )
+            ) {
+
+                // HEADER
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(170.dp)
+                        .background(
+                            dashboardGradient()
+                        )
+                ) {
+
+                    IconButton(
+                        onClick = onBack,
+
+                        modifier = Modifier.padding(12.dp)
+                    ) {
+
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = null,
+                            tint = Color.White
+                        )
+                    }
+
+                    Column(
+                        modifier = Modifier
+                            .align(Alignment.BottomStart)
+                            .padding(22.dp)
+                    ) {
+
+                        Text(
+                            text = "Reports & Analytics",
+
+                            style =
+                                MaterialTheme.typography.headlineMedium,
+
+                            fontFamily = JosefinSans,
+
+                            color = Color.White
+                        )
+
+                        Spacer(
+                            modifier = Modifier.height(4.dp)
+                        )
+
+                        Text(
+                            text =
+                                "Operational intelligence & reporting",
+
+                            color =
+                                Color.White.copy(alpha = 0.82f)
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(22.dp))
+
+                Column(
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                        .padding(bottom = 24.dp)
+                ) {
+
+                    ReportCategoryCard(
+                        title = "Leave Reports",
+
+                        description =
+                            "Leave trends, balances & analytics",
+
+                        icon = Icons.Default.Assessment
+                    ) {
+
+                        currentScreen = "leave"
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    ReportCategoryCard(
+                        title = "Inventory Reports",
+
+                        description =
+                            "Stock, usage & inventory intelligence",
+
+                        icon = Icons.Default.Inventory
+                    ) {
+
+                        currentScreen = "inventory"
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    ReportCategoryCard(
+                        title = "Tracking Reports",
+
+                        description =
+                            "Attendance, site visits & technician hours",
+
+                        icon = Icons.Default.LocationOn
+                    ) {
+
+                        currentScreen = "tracking"
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    ReportCategoryCard(
+                        title = "Staff Reports",
+
+                        description =
+                            "Workforce summaries & department analytics",
+
+                        icon = Icons.Default.Groups
+                    ) {
+
+                        currentScreen = "staff"
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun ReportCategoryCard(
+    title: String,
+    description: String,
+    icon: ImageVector,
+    onClick: () -> Unit
+) {
+
+    val isDark =
+        MaterialTheme.colorScheme.background ==
+                DarkBackground
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable {
+                onClick()
+            },
+
+        shape = RoundedCornerShape(30.dp),
+
+        colors = CardDefaults.cardColors(
+
+            containerColor =
+
+                if (isDark)
+
+                    Color.White.copy(alpha = 0.07f)
+
+                else
+
+                    MaterialTheme.colorScheme.surfaceVariant
+        ),
+
+        border =
+
+            if (isDark)
+
+                BorderStroke(
+                    1.dp,
+                    Color.White.copy(alpha = 0.06f)
+                )
+
+            else null,
+
+        elevation =
+            CardDefaults.cardElevation(
+
+                defaultElevation =
+
+                    if (isDark) 0.dp
+                    else 4.dp
+            )
+    ) {
+
+        Box(
+
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+
+                    if (isDark)
+
+                        Brush.verticalGradient(
+
+                            colors = listOf(
+
+                                Color.White.copy(alpha = 0.10f),
+
+                                Color.White.copy(alpha = 0.025f)
+                            )
+                        )
+
+                    else
+
+                        Brush.verticalGradient(
+
+                            colors = listOf(
+
+                                MaterialTheme.colorScheme.surfaceVariant,
+
+                                MaterialTheme.colorScheme.surfaceVariant
+                            )
+                        )
+                )
+        ) {
+
+            Row(
+                modifier = Modifier.padding(22.dp),
+
+                verticalAlignment =
+                    Alignment.CenterVertically
+            ) {
+
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+
+                    color =
+
+                        if (isDark)
+
+                            Color.White.copy(alpha = 0.08f)
+
+                        else
+
+                            MaterialTheme.colorScheme.primary
+                                .copy(alpha = 0.10f)
+                ) {
+
+                    Box(
+                        modifier = Modifier.padding(16.dp)
+                    ) {
+
+                        Icon(
+                            icon,
+                            contentDescription = null,
+
+                            tint =
+                                MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.width(18.dp))
+
+                Column(
+                    modifier = Modifier.weight(1f)
+                ) {
+
+                    Text(
+                        text = title,
+
+                        style =
+                            MaterialTheme.typography.titleMedium,
+
+                        fontFamily = JosefinSans,
+
+                        color =
+                            MaterialTheme.colorScheme.onSurface
+                    )
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(
+                        text = description,
+
+                        style =
+                            MaterialTheme.typography.bodySmall,
+
+                        color =
+                            if (isDark)
+
+                                Color(0xFF94A3B8)
+
+                            else
+
+                                Color.Gray
+                    )
+                }
+            }
+        }
+    }
+}
